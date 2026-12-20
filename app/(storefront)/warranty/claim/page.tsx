@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, Suspense } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import Card from '@/components/ui/Card';
@@ -8,12 +8,13 @@ import Button from '@/components/ui/Button';
 import Input from '@/components/ui/Input';
 import Textarea from '@/components/ui/Textarea';
 import Alert from '@/components/ui/Alert';
+import Spinner from '@/components/ui/Spinner';
 import { useAuth } from '@/lib/auth/context';
 import { useToast } from '@/components/ui/Toast';
 import { createClient } from '@/lib/supabase/client';
 import { ArrowLeft, FileText } from 'lucide-react';
 
-export default function WarrantyClaimPage() {
+function WarrantyClaimContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const { user, profile } = useAuth();
@@ -337,5 +338,17 @@ export default function WarrantyClaimPage() {
         </Card>
       </div>
     </div>
+  );
+}
+
+export default function WarrantyClaimPage() {
+  return (
+    <Suspense fallback={
+      <div className="min-h-screen flex items-center justify-center">
+        <Spinner size="lg" />
+      </div>
+    }>
+      <WarrantyClaimContent />
+    </Suspense>
   );
 }

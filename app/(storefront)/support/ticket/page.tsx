@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, Suspense } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import Card from '@/components/ui/Card';
@@ -11,8 +11,9 @@ import { useAuth } from '@/lib/auth/context';
 import { useToast } from '@/components/ui/Toast';
 import { createClient } from '@/lib/supabase/client';
 import { ArrowLeft, Send } from 'lucide-react';
+import Spinner from '@/components/ui/Spinner';
 
-export default function SupportTicketPage() {
+function SupportTicketContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const { user, profile } = useAuth();
@@ -282,5 +283,17 @@ export default function SupportTicketPage() {
         </Card>
       </div>
     </div>
+  );
+}
+
+export default function SupportTicketPage() {
+  return (
+    <Suspense fallback={
+      <div className="min-h-screen flex items-center justify-center">
+        <Spinner size="lg" />
+      </div>
+    }>
+      <SupportTicketContent />
+    </Suspense>
   );
 }

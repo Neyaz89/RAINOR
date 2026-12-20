@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import Card from '@/components/ui/Card';
@@ -30,7 +30,7 @@ interface WarrantyClaim {
   updated_at: string;
 }
 
-export default function WarrantyTrackPage() {
+function WarrantyTrackContent() {
   const searchParams = useSearchParams();
   const { user } = useAuth();
   const [claimNumber, setClaimNumber] = useState(searchParams.get('claim') || '');
@@ -357,5 +357,17 @@ export default function WarrantyTrackPage() {
         )}
       </div>
     </div>
+  );
+}
+
+export default function WarrantyTrackPage() {
+  return (
+    <Suspense fallback={
+      <div className="min-h-screen flex items-center justify-center">
+        <Spinner size="lg" />
+      </div>
+    }>
+      <WarrantyTrackContent />
+    </Suspense>
   );
 }
