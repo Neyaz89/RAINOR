@@ -81,7 +81,7 @@ export default function HeroCarousel() {
                     src={slide.image}
                     alt={slide.alt}
                     fill
-                    className="object-contain sm:object-cover"
+                    className="object-cover"
                     priority={index === 0}
                     quality={90}
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 90vw, 1200px"

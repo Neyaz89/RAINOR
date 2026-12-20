@@ -160,22 +160,22 @@ export default function CartPage() {
 
           {/* Order Summary */}
           <div className="lg:col-span-1">
-            <div className="bg-gradient-to-br from-gray-900 to-gray-800 rounded-2xl sm:rounded-3xl shadow-xl p-6 sm:p-8 lg:sticky lg:top-24 text-white">
+            <div className="bg-gradient-to-br from-royal-blue via-brand-blue to-royal-blue rounded-2xl sm:rounded-3xl shadow-xl p-6 sm:p-8 lg:sticky lg:top-24 text-white">
               <h2 className="text-xl sm:text-2xl font-bold mb-6">Order Summary</h2>
 
               {/* Summary Details */}
               <div className="space-y-4 mb-6">
                 <div className="flex items-center justify-between text-sm sm:text-base">
-                  <span className="text-gray-300">Subtotal</span>
+                  <span className="text-blue-100">Subtotal</span>
                   <span className="font-semibold">
                     {formatPrice(subtotal)}
                   </span>
                 </div>
                 <div className="flex items-center justify-between text-sm sm:text-base">
-                  <span className="text-gray-300">Delivery</span>
+                  <span className="text-blue-100">Delivery</span>
                   <span className="font-semibold">
                     {shipping === 0 ? (
-                      <span className="text-green-400">FREE</span>
+                      <span className="text-green-300">FREE</span>
                     ) : (
                       formatPrice(shipping)
                     )}
@@ -183,22 +183,22 @@ export default function CartPage() {
                 </div>
                 {discount > 0 && (
                   <div className="flex items-center justify-between text-sm sm:text-base">
-                    <span className="text-gray-300">Discount</span>
-                    <span className="font-semibold text-green-400">
+                    <span className="text-blue-100">Discount</span>
+                    <span className="font-semibold text-green-300">
                       -{formatPrice(discount)}
                     </span>
                   </div>
                 )}
                 
                 {shipping > 0 && (
-                  <div className="bg-green-500/10 border border-green-500/20 rounded-lg p-3">
-                    <p className="text-xs sm:text-sm text-green-400">
+                  <div className="bg-green-400/10 border border-green-300/30 rounded-lg p-3">
+                    <p className="text-xs sm:text-sm text-green-300">
                       💡 Add {formatPrice(999 - subtotal)} more for FREE shipping
                     </p>
                   </div>
                 )}
 
-                <div className="border-t border-gray-700 pt-4">
+                <div className="border-t border-blue-300/30 pt-4">
                   <div className="flex items-center justify-between text-lg sm:text-xl">
                     <span className="font-bold">Total</span>
                     <span className="text-2xl sm:text-3xl font-black">
@@ -210,7 +210,7 @@ export default function CartPage() {
 
               {/* Checkout Button */}
               <Link href="/checkout">
-                <button className="w-full bg-gradient-to-r from-yellow-400 to-yellow-500 hover:from-yellow-500 hover:to-yellow-600 text-gray-900 font-bold py-3 sm:py-4 px-6 rounded-xl sm:rounded-2xl mb-6 shadow-lg hover:shadow-xl transition-all transform hover:scale-[1.02] flex items-center justify-center gap-2 text-sm sm:text-base">
+                <button className="w-full bg-gradient-to-r from-cosmic-red via-red-600 to-cosmic-red hover:from-red-600 hover:via-cosmic-red hover:to-red-600 text-white font-bold py-3 sm:py-4 px-6 rounded-xl sm:rounded-2xl mb-6 shadow-lg hover:shadow-xl transition-all transform hover:scale-[1.02] flex items-center justify-center gap-2 text-sm sm:text-base">
                   Checkout
                   <ArrowRight className="w-5 h-5" />
                 </button>
@@ -219,16 +219,16 @@ export default function CartPage() {
               {/* Trust Badges */}
               <div className="space-y-3">
                 <div className="flex items-center gap-3 text-xs sm:text-sm">
-                  <Shield className="w-5 h-5 flex-shrink-0 text-green-400" />
-                  <span className="text-gray-300">Secure checkout</span>
+                  <Shield className="w-5 h-5 flex-shrink-0 text-green-300" />
+                  <span className="text-blue-100">Secure checkout</span>
                 </div>
                 <div className="flex items-center gap-3 text-xs sm:text-sm">
-                  <Truck className="w-5 h-5 flex-shrink-0 text-blue-400" />
-                  <span className="text-gray-300">Less shipping cost</span>
+                  <Truck className="w-5 h-5 flex-shrink-0 text-blue-300" />
+                  <span className="text-blue-100">Less shipping cost</span>
                 </div>
                 <div className="flex items-center gap-3 text-xs sm:text-sm">
-                  <Package className="w-5 h-5 flex-shrink-0 text-purple-400" />
-                  <span className="text-gray-300">Easy return system</span>
+                  <Package className="w-5 h-5 flex-shrink-0 text-purple-300" />
+                  <span className="text-blue-100">Easy return system</span>
                 </div>
               </div>
             </div>
