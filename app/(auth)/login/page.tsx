@@ -77,9 +77,9 @@ export default function LoginPage() {
   return (
     <div className="min-h-screen flex items-center justify-center bg-gray-50 px-4 py-12">
       <Card className="w-full max-w-md" padding="lg">
-        <div className="text-center mb-8">
-          <h1 className="text-3xl font-bold text-charcoal mb-2">Welcome Back</h1>
-          <p className="text-gray-600">Sign in to your RAINOR account</p>
+        <div className="text-center mb-6 sm:mb-8">
+          <h1 className="text-2xl sm:text-3xl font-bold text-charcoal mb-2">Welcome Back</h1>
+          <p className="text-sm sm:text-base text-gray-600">Sign in to your RAINOR account</p>
         </div>
 
         {generalError && (

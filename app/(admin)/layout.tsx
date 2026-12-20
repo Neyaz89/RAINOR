@@ -47,8 +47,8 @@ function AdminSidebar({ collapsed, setCollapsed }: { collapsed: boolean; setColl
       {/* Toggle Button - Fixed Position */}
       <button
         onClick={() => setCollapsed(!collapsed)}
-        className="fixed top-4 left-0 z-50 bg-white border border-gray-200 rounded-r-lg p-2 shadow-md hover:bg-gray-50 transition-all"
-        style={{ transform: collapsed ? 'translateX(0)' : 'translateX(256px)' }}
+        className="fixed top-4 left-4 z-50 bg-white border border-gray-200 rounded-lg p-2 shadow-md hover:bg-gray-50 transition-all lg:left-0"
+        style={{ transform: collapsed ? 'translateX(0)' : 'translateX(240px)' }}
       >
         {collapsed ? (
           <Menu className="w-5 h-5 text-gray-600" />
@@ -123,17 +123,17 @@ function AdminSidebar({ collapsed, setCollapsed }: { collapsed: boolean; setColl
 }
 
 export default function AdminLayout({ children }: { children: ReactNode }) {
-  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(true); // Start collapsed on mobile
 
   return (
     <div className="min-h-screen bg-gray-50">
       <AdminSidebar collapsed={sidebarCollapsed} setCollapsed={setSidebarCollapsed} />
       <div 
         className={`transition-all duration-300 ${
-          sidebarCollapsed ? 'ml-0' : 'ml-64'
+          sidebarCollapsed ? 'ml-0' : 'ml-0 lg:ml-64'
         }`}
       >
-        <div className="p-8 pl-16">
+        <div className="p-4 sm:p-6 lg:p-8 pl-12 sm:pl-14 lg:pl-16">
           {children}
         </div>
       </div>

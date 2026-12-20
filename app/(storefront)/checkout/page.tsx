@@ -187,22 +187,22 @@ export default function CheckoutPage() {
   }
 
   return (
-    <div className="container-custom section">
+    <div className="container-custom section px-4 sm:px-6">
       <Link
         href="/cart"
-        className="inline-flex items-center gap-2 text-gray-600 hover:text-brand-blue mb-6 transition-colors"
+        className="inline-flex items-center gap-2 text-gray-600 hover:text-brand-blue mb-4 sm:mb-6 transition-colors text-sm sm:text-base"
       >
         <ArrowLeft className="w-4 h-4" />
         Back to Cart
       </Link>
 
-      <div className="mb-8">
-        <h1 className="text-3xl md:text-4xl font-bold text-charcoal mb-2">Checkout</h1>
-        <p className="text-gray-600">Complete your order</p>
+      <div className="mb-6 sm:mb-8">
+        <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold text-charcoal mb-2">Checkout</h1>
+        <p className="text-sm sm:text-base text-gray-600">Complete your order</p>
       </div>
 
       <form onSubmit={handleSubmit}>
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8">
           {/* Checkout Form */}
           <div className="lg:col-span-2 space-y-6">
             {/* Customer Information */}
@@ -410,34 +410,34 @@ export default function CheckoutPage() {
 
           {/* Order Summary */}
           <div className="lg:col-span-1">
-            <Card padding="lg" className="sticky top-24">
-              <h2 className="text-xl font-semibold text-charcoal mb-6">
+            <Card padding="lg" className="lg:sticky lg:top-24">
+              <h2 className="text-lg sm:text-xl font-semibold text-charcoal mb-4 sm:mb-6">
                 Order Summary
               </h2>
 
-              <div className="space-y-4 mb-6">
+              <div className="space-y-3 sm:space-y-4 mb-4 sm:mb-6">
                 {cart.items.map((item) => (
-                  <div key={item.id} className="flex gap-3">
-                    <div className="text-sm flex-1">
+                  <div key={item.id} className="flex gap-2 sm:gap-3">
+                    <div className="text-xs sm:text-sm flex-1">
                       <p className="font-medium text-charcoal">{item.product_name}</p>
                       {item.variant_name && (
                         <p className="text-gray-500">{item.variant_name}</p>
                       )}
                       <p className="text-gray-600">Qty: {item.quantity}</p>
                     </div>
-                    <div className="text-sm font-medium text-charcoal">
+                    <div className="text-xs sm:text-sm font-medium text-charcoal">
                       {formatPrice(item.unit_price * item.quantity)}
                     </div>
                   </div>
                 ))}
               </div>
 
-              <div className="border-t border-gray-200 pt-4 space-y-3 mb-6">
-                <div className="flex items-center justify-between text-sm">
+              <div className="border-t border-gray-200 pt-3 sm:pt-4 space-y-2 sm:space-y-3 mb-4 sm:mb-6">
+                <div className="flex items-center justify-between text-xs sm:text-sm">
                   <span className="text-gray-600">Subtotal</span>
                   <span className="font-medium">{formatPrice(subtotal)}</span>
                 </div>
-                <div className="flex items-center justify-between text-sm">
+                <div className="flex items-center justify-between text-xs sm:text-sm">
                   <span className="text-gray-600">Shipping</span>
                   <span className="font-medium">
                     {shipping === 0 ? (
@@ -448,15 +448,15 @@ export default function CheckoutPage() {
                   </span>
                 </div>
                 {tax > 0 && (
-                  <div className="flex items-center justify-between text-sm">
+                  <div className="flex items-center justify-between text-xs sm:text-sm">
                     <span className="text-gray-600">Tax</span>
                     <span className="font-medium">{formatPrice(tax)}</span>
                   </div>
                 )}
-                <div className="border-t border-gray-200 pt-3">
+                <div className="border-t border-gray-200 pt-2 sm:pt-3">
                   <div className="flex items-center justify-between">
-                    <span className="font-semibold text-charcoal">Total</span>
-                    <span className="text-2xl font-bold text-brand-blue">
+                    <span className="font-semibold text-charcoal text-sm sm:text-base">Total</span>
+                    <span className="text-xl sm:text-2xl font-bold text-brand-blue">
                       {formatPrice(total)}
                     </span>
                   </div>

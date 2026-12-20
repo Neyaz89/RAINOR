@@ -19,7 +19,8 @@ import {
   List,
   SlidersHorizontal,
   Zap,
-  Cable
+  Cable,
+  X
 } from 'lucide-react';
 
 function ProductsContent() {
@@ -36,6 +37,7 @@ function ProductsContent() {
   const [hoveredProduct, setHoveredProduct] = useState<string | null>(null);
   const [addingToCart, setAddingToCart] = useState<string | null>(null);
   const [wishlist, setWishlist] = useState<Set<string>>(new Set());
+  const [showMobileFilters, setShowMobileFilters] = useState(false);
   const { addToCart } = useCart();
   const supabase = createClient();
 
@@ -139,11 +141,99 @@ function ProductsContent() {
 
   return (
     <div className="min-h-screen bg-gray-50">
-      <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
+      <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6 lg:py-8">
+        <div className="grid grid-cols-1 lg:grid-cols-4 gap-6 lg:gap-8">
           
-          {/* Sidebar */}
-          <div className="lg:col-span-1">
+          {/* Mobile Filter Button */}
+          <div className="lg:hidden">
+            <button
+              onClick={() => setShowMobileFilters(true)}
+              className="w-full flex items-center justify-center gap-2 px-4 py-3 bg-white rounded-lg border-2 border-gray-200 font-semibold text-gray-700 hover:border-royal-blue transition-colors"
+            >
+              <SlidersHorizontal className="w-5 h-5" />
+              Filters & Categories
+            </button>
+          </div>
+
+          {/* Mobile Filters Overlay */}
+          {showMobileFilters && (
+            <>
+              <div 
+                className="fixed inset-0 bg-black bg-opacity-50 z-40 lg:hidden"
+                onClick={() => setShowMobileFilters(false)}
+              />
+              <div className="fixed inset-y-0 left-0 w-80 max-w-full bg-white z-50 lg:hidden overflow-y-auto">
+                <div className="p-6">
+                  <div className="flex items-center justify-between mb-6">
+                    <h2 className="text-xl font-bold text-gray-900">Filters</h2>
+                    <button
+                      onClick={() => setShowMobileFilters(false)}
+                      className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
+                    >
+                      <X className="w-6 h-6 text-gray-600" />
+                    </button>
+                  </div>
+                  
+                  {/* Categories - Mobile */}
+                  <div className="mb-8">
+                    <h3 className="text-sm font-bold text-gray-900 mb-4 uppercase tracking-wide">
+                      Shop by Category
+                    </h3>
+                    <div className="space-y-2">
+                      {categories.map((cat) => (
+                        <button
+                          key={cat.value}
+                          onClick={() => {
+                            setSelectedCategory(cat.value);
+                            setShowMobileFilters(false);
+                          }}
+                          className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg text-left transition-all ${
+                            selectedCategory === cat.value
+                              ? 'bg-royal-blue text-white shadow-md'
+                              : 'text-gray-700 hover:bg-gray-50'
+                          }`}
+                        >
+                          {cat.icon && <cat.icon className="w-5 h-5" />}
+                          <span className="font-medium text-sm">{cat.label}</span>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Price Filter - Mobile */}
+                  <div>
+                    <h3 className="text-sm font-bold text-gray-900 mb-4 uppercase tracking-wide">
+                      Filter by Price
+                    </h3>
+                    <div className="space-y-4">
+                      <input
+                        type="range"
+                        min="99"
+                        max="2999"
+                        step="100"
+                        value={priceRange[1]}
+                        onChange={(e) => setPriceRange([99, parseInt(e.target.value)])}
+                        className="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-royal-blue"
+                      />
+                      <div className="flex items-center justify-between text-sm font-semibold text-gray-700">
+                        <span>₹{priceRange[0]}</span>
+                        <span>₹{priceRange[1]}</span>
+                      </div>
+                      <button 
+                        onClick={() => setShowMobileFilters(false)}
+                        className="w-full py-2 bg-royal-blue text-white rounded-lg text-sm font-semibold hover:bg-brand-blue-600 transition-colors"
+                      >
+                        Apply Filters
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </>
+          )}
+          
+          {/* Sidebar - Desktop Only */}
+          <div className="hidden lg:block lg:col-span-1">
             <div className="bg-white rounded-xl p-6 shadow-sm sticky top-24">
               {/* Categories */}
               <div className="mb-8">
@@ -201,21 +291,21 @@ function ProductsContent() {
           {/* Main Content */}
           <div className="lg:col-span-3">
             {/* Header */}
-            <div className="bg-white rounded-xl p-6 shadow-sm mb-6">
+            <div className="bg-white rounded-xl p-4 sm:p-6 shadow-sm mb-4 sm:mb-6">
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div>
-                  <h1 className="text-2xl font-bold text-gray-900 mb-1">Products</h1>
-                  <p className="text-sm text-gray-600">{sortedProducts.length} premium charging solutions</p>
+                  <h1 className="text-xl sm:text-2xl font-bold text-gray-900 mb-1">Products</h1>
+                  <p className="text-xs sm:text-sm text-gray-600">{sortedProducts.length} premium charging solutions</p>
                 </div>
 
-                <div className="flex items-center gap-4">
+                <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4">
                   {/* Sort */}
                   <div className="flex items-center gap-2">
-                    <span className="text-sm text-gray-600 font-medium">Sort by:</span>
+                    <span className="text-xs sm:text-sm text-gray-600 font-medium whitespace-nowrap">Sort by:</span>
                     <select
                       value={sortBy}
                       onChange={(e) => setSortBy(e.target.value)}
-                      className="px-4 py-2 bg-gray-50 border border-gray-200 rounded-lg text-sm font-medium focus:outline-none focus:border-royal-blue cursor-pointer"
+                      className="flex-1 sm:flex-initial px-3 sm:px-4 py-2 bg-gray-50 border border-gray-200 rounded-lg text-xs sm:text-sm font-medium focus:outline-none focus:border-royal-blue cursor-pointer"
                     >
                       <option value="popularity">Popularity</option>
                       <option value="price_asc">Price: Low to High</option>
@@ -223,8 +313,8 @@ function ProductsContent() {
                     </select>
                   </div>
 
-                  {/* View Toggle */}
-                  <div className="flex items-center gap-1 bg-gray-50 p-1 rounded-lg">
+                  {/* View Toggle - Hidden on mobile */}
+                  <div className="hidden sm:flex items-center gap-1 bg-gray-50 p-1 rounded-lg">
                     <button
                       onClick={() => setViewMode('grid')}
                       className={`p-2 rounded transition-colors ${
@@ -252,11 +342,11 @@ function ProductsContent() {
 
             {/* Products Grid */}
             {sortedProducts.length === 0 ? (
-              <div className="bg-white rounded-xl p-12 text-center shadow-sm">
-                <p className="text-gray-500">No products found</p>
+              <div className="bg-white rounded-xl p-8 sm:p-12 text-center shadow-sm">
+                <p className="text-sm sm:text-base text-gray-500">No products found</p>
               </div>
             ) : (
-              <div className={`grid gap-6 ${
+              <div className={`grid gap-4 sm:gap-6 ${
                 viewMode === 'grid'
                   ? 'grid-cols-1 sm:grid-cols-2 xl:grid-cols-3'
                   : 'grid-cols-1'

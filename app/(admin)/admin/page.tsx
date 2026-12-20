@@ -297,28 +297,28 @@ function AdminDashboardContent() {
 
   return (
     <div className="min-h-screen bg-gray-50">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6 lg:py-8">
         {/* Header */}
-        <div className="mb-8">
-          <h1 className="text-2xl font-semibold text-gray-900">Dashboard</h1>
-          <p className="mt-1 text-sm text-gray-500">Overview of your store performance</p>
+        <div className="mb-6 sm:mb-8">
+          <h1 className="text-xl sm:text-2xl font-semibold text-gray-900">Dashboard</h1>
+          <p className="mt-1 text-xs sm:text-sm text-gray-500">Overview of your store performance</p>
         </div>
 
         {/* Stats */}
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4 mb-8">
+        <div className="grid grid-cols-1 gap-4 sm:gap-5 sm:grid-cols-2 lg:grid-cols-4 mb-6 sm:mb-8">
           {statsCards.map((stat) => (
             <div key={stat.label} className="bg-white overflow-hidden shadow-sm border border-gray-200 rounded-lg">
-              <div className="p-5">
+              <div className="p-4 sm:p-5">
                 <div className="flex items-center">
                   <div className="flex-shrink-0">
-                    <stat.icon className="h-6 w-6 text-gray-400" />
+                    <stat.icon className="h-5 w-5 sm:h-6 sm:w-6 text-gray-400" />
                   </div>
-                  <div className="ml-5 w-0 flex-1">
+                  <div className="ml-4 sm:ml-5 w-0 flex-1">
                     <dl>
-                      <dt className="text-sm font-medium text-gray-500 truncate">{stat.label}</dt>
+                      <dt className="text-xs sm:text-sm font-medium text-gray-500 truncate">{stat.label}</dt>
                       <dd className="flex items-baseline">
-                        <div className="text-2xl font-semibold text-gray-900">{stat.value}</div>
-                        <div className="ml-2 flex items-baseline text-sm font-semibold text-green-600">
+                        <div className="text-xl sm:text-2xl font-semibold text-gray-900">{stat.value}</div>
+                        <div className="ml-2 flex items-baseline text-xs sm:text-sm font-semibold text-green-600">
                           {stat.change}
                         </div>
                       </dd>
@@ -332,18 +332,18 @@ function AdminDashboardContent() {
         </div>
 
         {/* Analytics Cards */}
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-3 mb-8">
+        <div className="grid grid-cols-1 gap-4 sm:gap-5 sm:grid-cols-3 mb-6 sm:mb-8">
           {analyticsCards.map((card) => (
             <div key={card.label} className="bg-white overflow-hidden shadow-sm border border-gray-200 rounded-lg">
-              <div className="p-5">
+              <div className="p-4 sm:p-5">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-sm font-medium text-gray-500">{card.label}</p>
-                    <p className="mt-2 text-3xl font-semibold text-gray-900">{card.value}</p>
+                    <p className="text-xs sm:text-sm font-medium text-gray-500">{card.label}</p>
+                    <p className="mt-2 text-2xl sm:text-3xl font-semibold text-gray-900">{card.value}</p>
                     <p className="mt-1 text-xs text-gray-400">Last 30 days</p>
                   </div>
-                  <div className={`p-3 rounded-lg ${card.bgColor}`}>
-                    <card.icon className={`h-6 w-6 ${card.color}`} />
+                  <div className={`p-2 sm:p-3 rounded-lg ${card.bgColor}`}>
+                    <card.icon className={`h-5 w-5 sm:h-6 sm:w-6 ${card.color}`} />
                   </div>
                 </div>
               </div>
@@ -352,36 +352,36 @@ function AdminDashboardContent() {
         </div>
 
         {/* Top Products & Recent Orders */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6 mb-6 sm:mb-8">
           {/* Top Products in Cart */}
           <div className="bg-white shadow-sm border border-gray-200 rounded-lg">
-            <div className="px-5 py-4 border-b border-gray-200">
-              <h3 className="text-base font-medium text-gray-900">Most Added to Cart</h3>
+            <div className="px-4 sm:px-5 py-3 sm:py-4 border-b border-gray-200">
+              <h3 className="text-sm sm:text-base font-medium text-gray-900">Most Added to Cart</h3>
             </div>
-            <div className="p-5">
+            <div className="p-4 sm:p-5">
               {topProducts.length > 0 ? (
-                <div className="space-y-4">
+                <div className="space-y-3 sm:space-y-4">
                   {topProducts.map((item: any, idx: number) => (
                     <div key={idx} className="flex items-center justify-between">
-                      <div className="flex items-center space-x-3">
-                        <div className="flex-shrink-0 w-10 h-10 bg-gray-100 rounded flex items-center justify-center text-gray-600 font-medium">
+                      <div className="flex items-center space-x-2 sm:space-x-3 flex-1 min-w-0">
+                        <div className="flex-shrink-0 w-8 h-8 sm:w-10 sm:h-10 bg-gray-100 rounded flex items-center justify-center text-gray-600 font-medium text-xs sm:text-sm">
                           #{idx + 1}
                         </div>
-                        <div>
-                          <p className="text-sm font-medium text-gray-900">{item.product?.name || 'Unknown'}</p>
+                        <div className="min-w-0 flex-1">
+                          <p className="text-xs sm:text-sm font-medium text-gray-900 truncate">{item.product?.name || 'Unknown'}</p>
                           <p className="text-xs text-gray-500">₹{item.product?.price || 0}</p>
                         </div>
                       </div>
-                      <div className="text-right">
-                        <p className="text-sm font-semibold text-gray-900">{item.count} times</p>
+                      <div className="text-right flex-shrink-0 ml-2">
+                        <p className="text-xs sm:text-sm font-semibold text-gray-900">{item.count} times</p>
                       </div>
                     </div>
                   ))}
                 </div>
               ) : (
-                <div className="text-center py-8 text-gray-400">
-                  <ShoppingBag className="mx-auto h-12 w-12 mb-2 opacity-50" />
-                  <p className="text-sm">No products in carts yet</p>
+                <div className="text-center py-6 sm:py-8 text-gray-400">
+                  <ShoppingBag className="mx-auto h-10 w-10 sm:h-12 sm:w-12 mb-2 opacity-50" />
+                  <p className="text-xs sm:text-sm">No products in carts yet</p>
                 </div>
               )}
             </div>
@@ -389,24 +389,24 @@ function AdminDashboardContent() {
 
           {/* Recent Orders */}
           <div className="bg-white shadow-sm border border-gray-200 rounded-lg">
-            <div className="px-5 py-4 border-b border-gray-200">
-              <h3 className="text-base font-medium text-gray-900">Recent Orders</h3>
+            <div className="px-4 sm:px-5 py-3 sm:py-4 border-b border-gray-200">
+              <h3 className="text-sm sm:text-base font-medium text-gray-900">Recent Orders</h3>
             </div>
-            <div className="p-5">
+            <div className="p-4 sm:p-5">
               {recentOrders.length > 0 ? (
-                <div className="space-y-4">
+                <div className="space-y-3 sm:space-y-4">
                   {recentOrders.map((order) => (
                     <div key={order.id} className="flex items-center justify-between">
-                      <div>
-                        <p className="text-sm font-medium text-gray-900">
+                      <div className="min-w-0 flex-1">
+                        <p className="text-xs sm:text-sm font-medium text-gray-900 truncate">
                           Order #{order.id.slice(0, 8)}
                         </p>
                         <p className="text-xs text-gray-500">
                           {new Date(order.created_at).toLocaleDateString()}
                         </p>
                       </div>
-                      <div className="text-right">
-                        <p className="text-sm font-semibold text-gray-900">
+                      <div className="text-right flex-shrink-0 ml-2">
+                        <p className="text-xs sm:text-sm font-semibold text-gray-900">
                           ₹{Number(order.total_amount).toLocaleString('en-IN')}
                         </p>
                         <span className={`inline-flex text-xs px-2 py-1 rounded-full ${
@@ -421,9 +421,9 @@ function AdminDashboardContent() {
                   ))}
                 </div>
               ) : (
-                <div className="text-center py-8 text-gray-400">
-                  <ShoppingCart className="mx-auto h-12 w-12 mb-2 opacity-50" />
-                  <p className="text-sm">No orders yet</p>
+                <div className="text-center py-6 sm:py-8 text-gray-400">
+                  <ShoppingCart className="mx-auto h-10 w-10 sm:h-12 sm:w-12 mb-2 opacity-50" />
+                  <p className="text-xs sm:text-sm">No orders yet</p>
                 </div>
               )}
             </div>
@@ -431,21 +431,21 @@ function AdminDashboardContent() {
         </div>
 
         {/* Quick Links */}
-        <div className="mb-8">
-          <h2 className="text-lg font-medium text-gray-900 mb-4">Quick Links</h2>
-          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+        <div className="mb-6 sm:mb-8">
+          <h2 className="text-base sm:text-lg font-medium text-gray-900 mb-3 sm:mb-4">Quick Links</h2>
+          <div className="grid grid-cols-2 gap-3 sm:gap-4 sm:grid-cols-3 lg:grid-cols-4">
             {sections.map((section) => (
               <Link
                 key={section.href}
                 href={section.href}
-                className="relative bg-white p-4 shadow-sm border border-gray-200 rounded-lg hover:shadow-md hover:border-gray-300 transition-all group"
+                className="relative bg-white p-3 sm:p-4 shadow-sm border border-gray-200 rounded-lg hover:shadow-md hover:border-gray-300 transition-all group"
               >
                 <div className="flex items-start">
-                  <section.icon className="h-5 w-5 text-gray-400 group-hover:text-gray-600 transition-colors" />
-                  <ArrowUpRight className="h-4 w-4 text-gray-300 absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity" />
+                  <section.icon className="h-4 w-4 sm:h-5 sm:w-5 text-gray-400 group-hover:text-gray-600 transition-colors" />
+                  <ArrowUpRight className="h-3 w-3 sm:h-4 sm:w-4 text-gray-300 absolute top-3 right-3 sm:top-4 sm:right-4 opacity-0 group-hover:opacity-100 transition-opacity" />
                 </div>
-                <div className="mt-3">
-                  <h3 className="text-sm font-medium text-gray-900">{section.title}</h3>
+                <div className="mt-2 sm:mt-3">
+                  <h3 className="text-xs sm:text-sm font-medium text-gray-900">{section.title}</h3>
                   <p className="mt-1 text-xs text-gray-500">{section.description}</p>
                 </div>
               </Link>

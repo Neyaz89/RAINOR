@@ -166,22 +166,22 @@ export default function ProductDetailPage() {
     : true;
 
   return (
-    <div className="container-custom section">
+    <div className="container-custom section px-4 sm:px-6">
       <Link
         href="/products"
-        className="inline-flex items-center gap-2 text-gray-600 hover:text-brand-blue mb-6 transition-colors"
+        className="inline-flex items-center gap-2 text-gray-600 hover:text-brand-blue mb-4 sm:mb-6 transition-colors text-sm sm:text-base"
       >
         <ArrowLeft className="w-4 h-4" />
         Back to Products
       </Link>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 lg:gap-12">
         {/* Images */}
         <div>
-          <div className="sticky top-24">
+          <div className="lg:sticky lg:top-24">
             {/* 3D Tilted Card Effect */}
             <div 
-              className="relative mb-4 cursor-pointer perspective-1000"
+              className="relative mb-3 sm:mb-4 cursor-pointer perspective-1000"
               onMouseEnter={() => setIsMainImageHovered(true)}
               onMouseLeave={() => setIsMainImageHovered(false)}
               style={{
@@ -189,7 +189,7 @@ export default function ProductDetailPage() {
               }}
             >
               <div 
-                className="aspect-square bg-gradient-to-br from-gray-50 to-gray-100 rounded-2xl overflow-hidden relative transition-all duration-700 ease-out"
+                className="aspect-square bg-gradient-to-br from-gray-50 to-gray-100 rounded-xl sm:rounded-2xl overflow-hidden relative transition-all duration-700 ease-out"
                 style={{
                   transform: isMainImageHovered 
                     ? 'rotateX(-8deg) rotateY(12deg) scale(1.02)' 
@@ -289,31 +289,31 @@ export default function ProductDetailPage() {
             )}
           </div>
 
-          <h1 className="text-3xl md:text-4xl font-bold text-charcoal mb-4">
+          <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold text-charcoal mb-3 sm:mb-4">
             {product.name}
           </h1>
 
-          <div className="flex items-center gap-2 mb-6">
+          <div className="flex items-center gap-2 mb-4 sm:mb-6">
             <div className="flex items-center">
               {[...Array(5)].map((_, i) => (
                 <Star
                   key={i}
-                  className={`w-5 h-5 ${
+                  className={`w-4 h-4 sm:w-5 sm:h-5 ${
                     i < 4 ? 'text-yellow-400 fill-current' : 'text-gray-300'
                   }`}
                 />
               ))}
             </div>
-            <span className="text-sm text-gray-600">(0 reviews)</span>
+            <span className="text-xs sm:text-sm text-gray-600">(0 reviews)</span>
           </div>
 
-          <div className="flex items-baseline gap-3 mb-6">
-            <span className="text-4xl font-bold text-brand-blue">
+          <div className="flex flex-wrap items-baseline gap-2 sm:gap-3 mb-4 sm:mb-6">
+            <span className="text-3xl sm:text-4xl font-bold text-brand-blue">
               {formatPrice(currentPrice)}
             </span>
             {originalPrice && originalPrice > currentPrice && (
               <>
-                <span className="text-xl text-gray-500 line-through">
+                <span className="text-lg sm:text-xl text-gray-500 line-through">
                   {formatPrice(originalPrice)}
                 </span>
                 <Badge variant="error">{discount}% OFF</Badge>
@@ -386,47 +386,48 @@ export default function ProductDetailPage() {
           </div>
 
           {/* Actions */}
-          <div className="flex flex-col sm:flex-row gap-4 mb-8">
+          <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 mb-6 sm:mb-8">
             <Button
               variant="primary"
               size="lg"
-              className="flex-1"
+              className="flex-1 text-sm sm:text-base"
               onClick={handleAddToCart}
               disabled={!inStock || isAddingToCart}
               isLoading={isAddingToCart}
             >
-              <ShoppingCart className="w-5 h-5 mr-2" />
+              <ShoppingCart className="w-4 h-4 sm:w-5 sm:h-5 mr-2" />
               Add to Cart
             </Button>
             <Button
               variant="outline"
               size="lg"
               onClick={handleAddToWishlist}
+              className="sm:w-auto"
             >
-              <Heart className="w-5 h-5" />
+              <Heart className="w-4 h-4 sm:w-5 sm:h-5" />
             </Button>
           </div>
 
           {/* Features */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="flex items-start gap-3 p-4 bg-gray-50 rounded-lg">
-              <Shield className="w-5 h-5 text-brand-blue flex-shrink-0 mt-0.5" />
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+            <div className="flex items-start gap-2 sm:gap-3 p-3 sm:p-4 bg-gray-50 rounded-lg">
+              <Shield className="w-4 h-4 sm:w-5 sm:h-5 text-brand-blue flex-shrink-0 mt-0.5" />
               <div>
-                <h4 className="font-semibold text-charcoal mb-1">
+                <h4 className="font-semibold text-sm sm:text-base text-charcoal mb-1">
                   Warranty Included
                 </h4>
-                <p className="text-sm text-gray-600">
+                <p className="text-xs sm:text-sm text-gray-600">
                   6 months warranty on adapters
                 </p>
               </div>
             </div>
-            <div className="flex items-start gap-3 p-4 bg-gray-50 rounded-lg">
-              <Truck className="w-5 h-5 text-brand-blue flex-shrink-0 mt-0.5" />
+            <div className="flex items-start gap-2 sm:gap-3 p-3 sm:p-4 bg-gray-50 rounded-lg">
+              <Truck className="w-4 h-4 sm:w-5 sm:h-5 text-brand-blue flex-shrink-0 mt-0.5" />
               <div>
-                <h4 className="font-semibold text-charcoal mb-1">
+                <h4 className="font-semibold text-sm sm:text-base text-charcoal mb-1">
                   Free Shipping
                 </h4>
-                <p className="text-sm text-gray-600">
+                <p className="text-xs sm:text-sm text-gray-600">
                   On orders above ₹999
                 </p>
               </div>
