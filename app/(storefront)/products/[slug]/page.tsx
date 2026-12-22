@@ -337,10 +337,10 @@ export default function ProductDetailPage() {
                     key={variant.id}
                     onClick={() => setSelectedVariant(variant.id)}
                     disabled={!variant.is_available || variant.stock_quantity === 0}
-                    className={`px-4 py-2 rounded-lg border-2 transition-all ${
+                    className={`px-4 py-2 rounded-full border-2 transition-all font-semibold ${
                       selectedVariant === variant.id
-                        ? 'border-brand-blue bg-brand-blue-50 text-brand-blue'
-                        : 'border-gray-200 hover:border-gray-300'
+                        ? 'border-coral-orange bg-coral-orange text-white'
+                        : 'border-gray-200 hover:border-coral-orange'
                     } ${
                       !variant.is_available || variant.stock_quantity === 0
                         ? 'opacity-50 cursor-not-allowed'
@@ -358,20 +358,20 @@ export default function ProductDetailPage() {
           <div className="mb-6">
             <label className="label">Quantity</label>
             <div className="flex items-center gap-4">
-              <div className="flex items-center border border-gray-300 rounded-lg">
+              <div className="flex items-center bg-warm-beige border border-gray-200 rounded-full overflow-hidden">
                 <button
                   onClick={() => setQuantity(Math.max(1, quantity - 1))}
-                  className="px-4 py-2 hover:bg-gray-50 transition-colors"
+                  className="px-4 py-2 hover:bg-coral-orange hover:text-white transition-colors font-bold"
                   disabled={!inStock}
                 >
                   -
                 </button>
-                <span className="px-6 py-2 border-x border-gray-300 font-medium">
+                <span className="px-6 py-2 border-x border-gray-200 font-semibold">
                   {quantity}
                 </span>
                 <button
                   onClick={() => setQuantity(quantity + 1)}
-                  className="px-4 py-2 hover:bg-gray-50 transition-colors"
+                  className="px-4 py-2 hover:bg-coral-orange hover:text-white transition-colors font-bold"
                   disabled={!inStock}
                 >
                   +
@@ -390,7 +390,7 @@ export default function ProductDetailPage() {
             <Button
               variant="primary"
               size="lg"
-              className="flex-1 text-sm sm:text-base"
+              className="flex-1 text-sm sm:text-base bg-gradient-to-r from-coral-orange to-deep-orange hover:from-deep-orange hover:to-coral-orange shadow-lg"
               onClick={handleAddToCart}
               disabled={!inStock || isAddingToCart}
               isLoading={isAddingToCart}
@@ -402,7 +402,7 @@ export default function ProductDetailPage() {
               variant="outline"
               size="lg"
               onClick={handleAddToWishlist}
-              className="sm:w-auto"
+              className="sm:w-auto border-2 border-coral-orange text-coral-orange hover:bg-coral-orange hover:text-white"
             >
               <Heart className="w-4 h-4 sm:w-5 sm:h-5" />
             </Button>
@@ -410,8 +410,8 @@ export default function ProductDetailPage() {
 
           {/* Features */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
-            <div className="flex items-start gap-2 sm:gap-3 p-3 sm:p-4 bg-gray-50 rounded-lg">
-              <Shield className="w-4 h-4 sm:w-5 sm:h-5 text-brand-blue flex-shrink-0 mt-0.5" />
+            <div className="flex items-start gap-2 sm:gap-3 p-3 sm:p-4 bg-white rounded-xl border border-gray-100">
+              <Shield className="w-4 h-4 sm:w-5 sm:h-5 text-coral-orange flex-shrink-0 mt-0.5" />
               <div>
                 <h4 className="font-semibold text-sm sm:text-base text-charcoal mb-1">
                   Warranty Included
@@ -421,8 +421,8 @@ export default function ProductDetailPage() {
                 </p>
               </div>
             </div>
-            <div className="flex items-start gap-2 sm:gap-3 p-3 sm:p-4 bg-gray-50 rounded-lg">
-              <Truck className="w-4 h-4 sm:w-5 sm:h-5 text-brand-blue flex-shrink-0 mt-0.5" />
+            <div className="flex items-start gap-2 sm:gap-3 p-3 sm:p-4 bg-white rounded-xl border border-gray-100">
+              <Truck className="w-4 h-4 sm:w-5 sm:h-5 text-coral-orange flex-shrink-0 mt-0.5" />
               <div>
                 <h4 className="font-semibold text-sm sm:text-base text-charcoal mb-1">
                   Free Shipping
@@ -438,7 +438,7 @@ export default function ProductDetailPage() {
 
       {/* Specifications */}
       {product.specifications && Object.keys(product.specifications).length > 0 && (
-        <Card className="mt-12" padding="lg">
+        <Card className="mt-12 bg-white border border-gray-100" padding="lg">
           <h2 className="text-2xl font-bold text-charcoal mb-6">
             Specifications
           </h2>
@@ -446,7 +446,7 @@ export default function ProductDetailPage() {
             {Object.entries(product.specifications as Record<string, string>).map(
               ([key, value]) => (
                 <div key={key} className="flex items-start gap-3">
-                  <Check className="w-5 h-5 text-brand-blue flex-shrink-0 mt-0.5" />
+                  <Check className="w-5 h-5 text-coral-orange flex-shrink-0 mt-0.5" />
                   <div>
                     <span className="font-medium text-charcoal">{key}:</span>{' '}
                     <span className="text-gray-600">{value}</span>
@@ -493,9 +493,9 @@ export default function ProductDetailPage() {
                     transition: 'all 0.5s ease-out',
                   }}
                 >
-                  <Card hover className="h-full overflow-hidden">
+                  <Card hover className="h-full overflow-hidden bg-white border border-gray-100">
                     <div 
-                      className="aspect-square bg-gradient-to-br from-gray-50 to-gray-100 rounded-lg overflow-hidden mb-4 relative"
+                      className="aspect-square bg-gradient-to-br from-warm-cream to-warm-beige rounded-lg overflow-hidden mb-4 relative"
                       style={{
                         boxShadow: isItemHovered 
                           ? '0 20px 40px -10px rgba(0, 0, 0, 0.2)' 
@@ -542,12 +542,12 @@ export default function ProductDetailPage() {
                       </div>
                     </div>
                     <div className="p-4">
-                      <h3 className="font-semibold text-charcoal mb-2 group-hover:text-brand-blue transition-colors line-clamp-2 min-h-[48px]">
+                      <h3 className="font-semibold text-charcoal mb-2 group-hover:text-coral-orange transition-colors line-clamp-2 min-h-[48px]">
                         {item.name}
                       </h3>
                       <div className="flex items-center justify-between mb-3">
                         <div className="flex items-baseline gap-2">
-                          <span className="text-lg font-bold text-brand-blue">
+                          <span className="text-lg font-bold text-charcoal">
                             {formatPrice(itemPrice)}
                           </span>
                           {itemOriginalPrice && itemOriginalPrice > itemPrice && (
@@ -563,7 +563,7 @@ export default function ProductDetailPage() {
                         )}
                       </div>
                       <Link href={`/products/${item.slug}`}>
-                        <button className="w-full py-2 px-4 bg-brand-blue text-white text-sm font-medium rounded-md hover:bg-blue-700 transition-colors">
+                        <button className="w-full py-2 px-4 bg-gradient-to-r from-coral-orange to-deep-orange text-white text-sm font-semibold rounded-full hover:shadow-lg transition-all">
                           View Details
                         </button>
                       </Link>

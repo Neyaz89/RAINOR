@@ -133,14 +133,14 @@ function ProductsContent() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gray-50">
+      <div className="min-h-screen flex items-center justify-center bg-red-tint">
         <Spinner size="lg" />
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-red-tint">
       <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6 lg:py-8">
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-6 lg:gap-8">
           
@@ -148,7 +148,7 @@ function ProductsContent() {
           <div className="lg:hidden">
             <button
               onClick={() => setShowMobileFilters(true)}
-              className="w-full flex items-center justify-center gap-2 px-4 py-3 bg-white rounded-lg border-2 border-gray-200 font-semibold text-gray-700 hover:border-royal-blue transition-colors"
+              className="w-full flex items-center justify-center gap-2 px-4 py-3 bg-brand-red text-white rounded-full font-semibold hover:shadow-lg transition-all"
             >
               <SlidersHorizontal className="w-5 h-5" />
               Filters & Categories
@@ -165,7 +165,7 @@ function ProductsContent() {
               <div className="fixed inset-y-0 left-0 w-80 max-w-full bg-white z-50 lg:hidden overflow-y-auto">
                 <div className="p-6">
                   <div className="flex items-center justify-between mb-6">
-                    <h2 className="text-xl font-bold text-gray-900">Filters</h2>
+                    <h2 className="text-xl font-bold text-charcoal">Filters</h2>
                     <button
                       onClick={() => setShowMobileFilters(false)}
                       className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
@@ -176,7 +176,7 @@ function ProductsContent() {
                   
                   {/* Categories - Mobile */}
                   <div className="mb-8">
-                    <h3 className="text-sm font-bold text-gray-900 mb-4 uppercase tracking-wide">
+                    <h3 className="text-sm font-bold text-charcoal mb-4 uppercase tracking-wide">
                       Shop by Category
                     </h3>
                     <div className="space-y-2">
@@ -187,10 +187,10 @@ function ProductsContent() {
                             setSelectedCategory(cat.value);
                             setShowMobileFilters(false);
                           }}
-                          className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg text-left transition-all ${
+                          className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left transition-all ${
                             selectedCategory === cat.value
-                              ? 'bg-royal-blue text-white shadow-md'
-                              : 'text-gray-700 hover:bg-gray-50'
+                              ? 'bg-brand-red text-white shadow-md'
+                              : 'text-charcoal hover:bg-warm-beige'
                           }`}
                         >
                           {cat.icon && <cat.icon className="w-5 h-5" />}
@@ -202,7 +202,7 @@ function ProductsContent() {
 
                   {/* Price Filter - Mobile */}
                   <div>
-                    <h3 className="text-sm font-bold text-gray-900 mb-4 uppercase tracking-wide">
+                    <h3 className="text-sm font-bold text-charcoal mb-4 uppercase tracking-wide">
                       Filter by Price
                     </h3>
                     <div className="space-y-4">
@@ -213,15 +213,15 @@ function ProductsContent() {
                         step="100"
                         value={priceRange[1]}
                         onChange={(e) => setPriceRange([99, parseInt(e.target.value)])}
-                        className="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-royal-blue"
+                        className="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-brand-blue"
                       />
-                      <div className="flex items-center justify-between text-sm font-semibold text-gray-700">
+                      <div className="flex items-center justify-between text-sm font-semibold text-charcoal">
                         <span>₹{priceRange[0]}</span>
                         <span>₹{priceRange[1]}</span>
                       </div>
                       <button 
                         onClick={() => setShowMobileFilters(false)}
-                        className="w-full py-2 bg-royal-blue text-white rounded-lg text-sm font-semibold hover:bg-brand-blue-600 transition-colors"
+                        className="w-full py-2 bg-brand-red text-white rounded-full text-sm font-semibold hover:shadow-lg transition-all"
                       >
                         Apply Filters
                       </button>
@@ -234,10 +234,10 @@ function ProductsContent() {
           
           {/* Sidebar - Desktop Only */}
           <div className="hidden lg:block lg:col-span-1">
-            <div className="bg-white rounded-xl p-6 shadow-sm sticky top-24">
+            <div className="bg-white rounded-2xl p-6 shadow-sm sticky top-24 border border-gray-100">
               {/* Categories */}
               <div className="mb-8">
-                <h3 className="text-sm font-bold text-gray-900 mb-4 uppercase tracking-wide">
+                <h3 className="text-sm font-bold text-charcoal mb-4 uppercase tracking-wide">
                   Shop by Category
                 </h3>
                 <div className="space-y-2">
@@ -245,17 +245,14 @@ function ProductsContent() {
                     <button
                       key={cat.value}
                       onClick={() => setSelectedCategory(cat.value)}
-                      className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg text-left transition-all ${
+                      className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left transition-all ${
                         selectedCategory === cat.value
-                          ? 'bg-royal-blue text-white shadow-md'
-                          : 'text-gray-700 hover:bg-gray-50'
+                          ? 'bg-brand-red text-white shadow-md'
+                          : 'text-charcoal hover:bg-warm-beige'
                       }`}
                     >
                       {cat.icon && <cat.icon className="w-5 h-5" />}
                       <span className="font-medium text-sm">{cat.label}</span>
-                      {selectedCategory === cat.value && (
-                        <span className="ml-auto text-xs">›</span>
-                      )}
                     </button>
                   ))}
                 </div>
@@ -263,7 +260,7 @@ function ProductsContent() {
 
               {/* Price Filter */}
               <div className="mb-8">
-                <h3 className="text-sm font-bold text-gray-900 mb-4 uppercase tracking-wide">
+                <h3 className="text-sm font-bold text-charcoal mb-4 uppercase tracking-wide">
                   Filter by Price
                 </h3>
                 <div className="space-y-4">
@@ -274,13 +271,13 @@ function ProductsContent() {
                     step="100"
                     value={priceRange[1]}
                     onChange={(e) => setPriceRange([99, parseInt(e.target.value)])}
-                    className="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-royal-blue"
+                    className="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-brand-blue"
                   />
-                  <div className="flex items-center justify-between text-sm font-semibold text-gray-700">
+                  <div className="flex items-center justify-between text-sm font-semibold text-charcoal">
                     <span>₹{priceRange[0]}</span>
                     <span>₹{priceRange[1]}</span>
                   </div>
-                  <button className="w-full py-2 bg-royal-blue text-white rounded-lg text-sm font-semibold hover:bg-brand-blue-600 transition-colors">
+                  <button className="w-full py-2 bg-brand-red text-white rounded-full text-sm font-semibold hover:shadow-lg transition-all">
                     Filter
                   </button>
                 </div>
@@ -291,10 +288,10 @@ function ProductsContent() {
           {/* Main Content */}
           <div className="lg:col-span-3">
             {/* Header */}
-            <div className="bg-white rounded-xl p-4 sm:p-6 shadow-sm mb-4 sm:mb-6">
+            <div className="bg-white rounded-2xl p-4 sm:p-6 shadow-sm mb-4 sm:mb-6 border border-gray-100">
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div>
-                  <h1 className="text-xl sm:text-2xl font-bold text-gray-900 mb-1">Products</h1>
+                  <h1 className="text-xl sm:text-2xl font-bold text-charcoal mb-1">Products</h1>
                   <p className="text-xs sm:text-sm text-gray-600">{sortedProducts.length} premium charging solutions</p>
                 </div>
 
@@ -305,7 +302,7 @@ function ProductsContent() {
                     <select
                       value={sortBy}
                       onChange={(e) => setSortBy(e.target.value)}
-                      className="flex-1 sm:flex-initial px-3 sm:px-4 py-2 bg-gray-50 border border-gray-200 rounded-lg text-xs sm:text-sm font-medium focus:outline-none focus:border-royal-blue cursor-pointer"
+                      className="flex-1 sm:flex-initial px-3 sm:px-4 py-2 bg-warm-beige border border-gray-200 rounded-full text-xs sm:text-sm font-medium focus:outline-none focus:border-brand-blue cursor-pointer"
                     >
                       <option value="popularity">Popularity</option>
                       <option value="price_asc">Price: Low to High</option>
@@ -314,23 +311,23 @@ function ProductsContent() {
                   </div>
 
                   {/* View Toggle - Hidden on mobile */}
-                  <div className="hidden sm:flex items-center gap-1 bg-gray-50 p-1 rounded-lg">
+                  <div className="hidden sm:flex items-center gap-1 bg-warm-beige p-1 rounded-full">
                     <button
                       onClick={() => setViewMode('grid')}
-                      className={`p-2 rounded transition-colors ${
+                      className={`p-2 rounded-full transition-colors ${
                         viewMode === 'grid'
-                          ? 'bg-royal-blue text-white'
-                          : 'text-gray-600 hover:text-gray-900'
+                          ? 'bg-brand-blue text-white'
+                          : 'text-gray-600 hover:text-charcoal'
                       }`}
                     >
                       <Grid3x3 className="w-5 h-5" />
                     </button>
                     <button
                       onClick={() => setViewMode('list')}
-                      className={`p-2 rounded transition-colors ${
+                      className={`p-2 rounded-full transition-colors ${
                         viewMode === 'list'
-                          ? 'bg-royal-blue text-white'
-                          : 'text-gray-600 hover:text-gray-900'
+                          ? 'bg-brand-blue text-white'
+                          : 'text-gray-600 hover:text-charcoal'
                       }`}
                     >
                       <List className="w-5 h-5" />
@@ -342,7 +339,7 @@ function ProductsContent() {
 
             {/* Products Grid */}
             {sortedProducts.length === 0 ? (
-              <div className="bg-white rounded-xl p-8 sm:p-12 text-center shadow-sm">
+              <div className="bg-white rounded-2xl p-8 sm:p-12 text-center shadow-sm border border-gray-100">
                 <p className="text-sm sm:text-base text-gray-500">No products found</p>
               </div>
             ) : (
@@ -369,13 +366,13 @@ function ProductsContent() {
                       key={product.id}
                       onMouseEnter={() => setHoveredProduct(product.id)}
                       onMouseLeave={() => setHoveredProduct(null)}
-                      className="bg-white rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden group relative"
+                      className="bg-white rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden group relative border border-gray-100"
                     >
                       <Link href={`/products/${product.slug}`}>
                         {/* Top Badge */}
                         {product.is_featured && (
                           <div className="absolute top-0 left-0 z-20">
-                            <div className="bg-royal-blue text-white text-xs font-bold px-3 py-1 rounded-br-lg">
+                            <div className="bg-brand-red text-white text-xs font-bold px-3 py-1 rounded-br-xl">
                               Best seller
                             </div>
                           </div>
@@ -383,7 +380,7 @@ function ProductsContent() {
                         
                         {discount > 0 && !product.is_featured && (
                           <div className="absolute top-0 left-0 z-20">
-                            <div className="bg-cosmic-red text-white text-xs font-bold px-3 py-1 rounded-br-lg">
+                            <div className="bg-red-600 text-white text-xs font-bold px-3 py-1 rounded-br-xl">
                               {discount}% OFF
                             </div>
                           </div>
@@ -392,19 +389,19 @@ function ProductsContent() {
                         {/* Wishlist Heart */}
                         <button
                           onClick={(e) => toggleWishlist(e, product.id)}
-                          className="absolute top-3 right-3 z-20 w-8 h-8 bg-white/80 backdrop-blur-sm rounded-full flex items-center justify-center hover:bg-white transition-all"
+                          className="absolute top-3 right-3 z-20 w-8 h-8 bg-white/90 backdrop-blur-sm rounded-full flex items-center justify-center hover:bg-white transition-all shadow-md"
                         >
                           <Heart 
                             className={`w-4 h-4 transition-all ${
                               isInWishlist 
-                                ? 'fill-cosmic-red text-cosmic-red' 
+                                ? 'fill-red-500 text-red-500' 
                                 : 'text-gray-400'
                             }`}
                           />
                         </button>
 
                         {/* Image Container */}
-                        <div className="relative bg-gradient-to-br from-gray-50 to-white px-8 py-12">
+                        <div className="relative bg-gradient-to-br from-warm-cream to-warm-beige px-8 py-12">
                           <div className="relative aspect-square">
                             <Image
                               src={primaryImage}
@@ -434,11 +431,11 @@ function ProductsContent() {
                           {/* Rating */}
                           <div className="flex items-center gap-1 mb-2">
                             <Star className="w-4 h-4 fill-yellow-400 text-yellow-400" />
-                            <span className="text-sm font-semibold text-gray-900">4.8</span>
+                            <span className="text-sm font-semibold text-charcoal">4.8</span>
                           </div>
 
                           {/* Product Name */}
-                          <h3 className="text-base font-bold text-gray-900 mb-1 line-clamp-1">
+                          <h3 className="text-base font-bold text-charcoal mb-1 line-clamp-1">
                             {product.name}
                           </h3>
 
@@ -450,7 +447,7 @@ function ProductsContent() {
                           {/* Price & Button Row */}
                           <div className="flex items-center justify-between gap-3">
                             <div className="flex items-baseline gap-2">
-                              <span className="text-xl font-black text-gray-900">
+                              <span className="text-xl font-black text-charcoal">
                                 {formatPrice(currentPrice)}
                               </span>
                               {originalPrice && originalPrice > currentPrice && (
@@ -462,7 +459,7 @@ function ProductsContent() {
                             <button
                               onClick={(e) => handleAddToCart(e, product.id)}
                               disabled={isAdding}
-                              className="bg-royal-blue hover:bg-brand-blue-600 text-white text-xs font-bold px-4 py-1.5 rounded-full transition-all disabled:opacity-50 whitespace-nowrap"
+                              className="bg-brand-red hover:bg-red-700 text-white text-xs font-bold px-4 py-1.5 rounded-full transition-all disabled:opacity-50 whitespace-nowrap shadow-md hover:shadow-lg"
                             >
                               {isAdding ? 'Adding...' : 'Add to Cart'}
                             </button>

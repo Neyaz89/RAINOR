@@ -223,7 +223,7 @@ export default function ProductsGrid({ limit = 8, categorySlug }: ProductsGridPr
                   <button
                     onClick={(e) => handleAddToCart(e, product.id)}
                     disabled={isAdding}
-                    className="bg-royal-blue hover:bg-brand-blue-600 text-white text-xs font-bold px-4 py-1.5 rounded-full transition-all disabled:opacity-50 whitespace-nowrap"
+                    className="bg-brand-blue hover:bg-brand-red text-white text-xs font-bold px-4 py-1.5 rounded-lg transition-all disabled:opacity-50 whitespace-nowrap"
                   >
                     {isAdding ? 'Adding...' : 'Add to Cart'}
                   </button>

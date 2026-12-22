@@ -18,8 +18,8 @@ export default function ConditionalLayout({ children }: { children: React.ReactN
   return (
     <>
       <Header />
-      {/* Spacer to compensate for fixed header (h-20 header) */}
-      <div className="h-20" />
+      {/* Spacer to compensate for fixed header with top margin (h-20 header + pt-4 = h-24) */}
+      <div className="h-24" />
       <main className="flex-1">
         {children}
       </main>

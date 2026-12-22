@@ -36,7 +36,7 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="bg-cosmic-red text-white mt-auto">
+    <footer className="bg-brand-blue text-white mt-auto">
       {/* Main Footer */}
       <div className="container mx-auto px-4 lg:px-8 xl:px-12 max-w-[1200px] py-12 md:py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 lg:gap-12">

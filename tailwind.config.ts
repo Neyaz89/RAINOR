@@ -7,53 +7,79 @@ const config: Config = {
     "./app/**/*.{js,ts,jsx,tsx,mdx}",
   ],
   safelist: [
-    'bg-royal-blue',
-    'bg-cosmic-red',
-    'text-royal-blue',
-    'text-cosmic-red',
-    'border-royal-blue',
-    'border-cosmic-red',
-    'hover:bg-royal-blue',
-    'hover:bg-cosmic-red',
-    'hover:text-royal-blue',
-    'hover:text-cosmic-red',
+    'bg-brand-blue',
+    'bg-brand-red',
+    'text-brand-blue',
+    'text-brand-red',
+    'border-brand-blue',
+    'border-brand-red',
+    'hover:bg-brand-blue',
+    'hover:bg-brand-red',
+    'hover:text-brand-blue',
+    'hover:text-brand-red',
   ],
   theme: {
     extend: {
       colors: {
-        // RAINOR Brand Colors from Logo
+        // RAINOR Logo Color Scheme
         brand: {
-          red: {
-            DEFAULT: "#C10000", // Cosmic Red
-            50: "#FEF2F2",
-            100: "#FEE2E2",
-            200: "#FECACA",
-            300: "#FCA5A5",
-            400: "#F87171",
-            500: "#C10000",
-            600: "#A00000",
-            700: "#820000",
-            800: "#660000",
-            900: "#4D0000",
-          },
           blue: {
-            DEFAULT: "#004fa7", // Royal Blue
-            50: "#EFF6FF",
-            100: "#DBEAFE",
-            200: "#BFDBFE",
-            300: "#93C5FD",
-            400: "#60A5FA",
-            500: "#004fa7",
-            600: "#004291",
-            700: "#00367A",
-            800: "#002A63",
-            900: "#001F4D",
+            DEFAULT: "#0056B8", // Royal Blue - Main brand color from logo
+            50: "#E6F0FF",
+            100: "#CCE0FF",
+            200: "#99C2FF",
+            300: "#66A3FF",
+            400: "#3385FF",
+            500: "#0056B8", // Main blue from logo
+            600: "#004799",
+            700: "#00387A",
+            800: "#00295C",
+            900: "#001A3D",
+          },
+          red: {
+            DEFAULT: "#DC143C", // Crimson Red - Secondary brand color from logo
+            50: "#FFE6EC",
+            100: "#FFCCD8",
+            200: "#FF99B1",
+            300: "#FF668A",
+            400: "#FF3363",
+            500: "#DC143C", // Main red from logo
+            600: "#B01030",
+            700: "#840C24",
+            800: "#580818",
+            900: "#2C040C",
+          },
+          dark: {
+            DEFAULT: "#2D2D2D", // Deep charcoal
+            50: "#F7F7F7",
+            100: "#E8E8E8",
+            200: "#D1D1D1",
+            300: "#A8A8A8",
+            400: "#6B6B6B",
+            500: "#2D2D2D",
+            600: "#242424",
+            700: "#1A1A1A",
+            800: "#141414",
+            900: "#0A0A0A",
+          },
+          cream: {
+            DEFAULT: "#FFF8F3", // Warm background
+            50: "#FFFEFD",
+            100: "#FFF8F3",
+            200: "#FFF1E6",
+            300: "#FFE9D9",
+            400: "#FFD9BF",
+            500: "#FFC299",
           },
         },
-        // Alias for consistency
-        'royal-blue': "#004fa7",
-        'cosmic-red': "#C10000",
-        charcoal: "#171717",
+        // Alias for easy use
+        'brand-blue': "#0056B8",
+        'brand-red': "#DC143C",
+        'red-tint': "#FFF5F7",
+        'warm-cream': "#FFF8F3",
+        'warm-beige': "#F5F1ED",
+        charcoal: "#2D2D2D",
+        'light-gray': "#F8F8F8",
       },
       fontFamily: {
         sans: ["var(--font-inter)", "system-ui", "sans-serif"],

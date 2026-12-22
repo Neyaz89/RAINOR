@@ -49,36 +49,36 @@ export const productImageMap: Record<string, string[]> = {
   
   // 4-in-1 Cable
   'rainor-4-in-1-multi-cable': [
-    '/assets/Cables/4 in 1/1795672516247.png',
-    '/assets/Cables/4 in 1/1795672571752.png',
-    '/assets/Cables/4 in 1/1795672642548.png',
-    '/assets/Cables/4 in 1/1795672697211.png',
-    '/assets/Cables/4 in 1/1795674098919.png',
+    '/assets/Cables/4 in 1/1.png',
+    '/assets/Cables/4 in 1/2.png',
+    '/assets/Cables/4 in 1/3.png',
+    '/assets/Cables/4 in 1/4.png',
+    '/assets/Cables/4 in 1/5.png',
   ],
   
   // USB-C to USB-C
   'rainor-usb-c-to-usb-c-cable-2m': [
-    '/assets/Cables/C to C/1795672757273.png',
-    '/assets/Cables/C to C/1795672906670.png',
-    '/assets/Cables/C to C/1795672998778.png',
-    '/assets/Cables/C to C/1795673279139.png',
-    '/assets/Cables/C to C/1795673285512.png',
+    '/assets/Cables/C to C/1.png',
+    '/assets/Cables/C to C/2.png',
+    '/assets/Cables/C to C/3.png',
+    '/assets/Cables/C to C/4.png',
+    '/assets/Cables/C to C/5.png',
   ],
   
   // USB-C to Lightning
   'rainor-usb-c-to-lightning-cable-2m': [
-    '/assets/Cables/C to Lightning/1795674151605.png',
-    '/assets/Cables/C to Lightning/1795674309637.png',
-    '/assets/Cables/C to Lightning/1795674354702.png',
-    '/assets/Cables/C to Lightning/1795674411746.png',
+    '/assets/Cables/C to Lightning/1.png',
+    '/assets/Cables/C to Lightning/2.png',
+    '/assets/Cables/C to Lightning/3.png',
+    '/assets/Cables/C to Lightning/4.png',
   ],
   
   // USB-A to USB-C
   'rainor-usb-a-to-usb-c-cable-2m': [
-    '/assets/Cables/USB A to C/1795673392093.png',
-    '/assets/Cables/USB A to C/1795673472419.png',
-    '/assets/Cables/USB A to C/1795673569087.png',
-    '/assets/Cables/USB A to C/1795673966043.png',
+    '/assets/Cables/USB A to C/1.png',
+    '/assets/Cables/USB A to C/2.png',
+    '/assets/Cables/USB A to C/3.png',
+    '/assets/Cables/USB A to C/4.png',
   ],
 };
 

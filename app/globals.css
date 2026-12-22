@@ -4,11 +4,12 @@
 
 @layer base {
   :root {
-    --brand-blue: #004fa7;
-    --royal-blue: #004fa7;
-    --brand-red: #C10000;
-    --cosmic-red: #C10000;
-    --charcoal: #171717;
+    --brand-blue: #0056B8;
+    --brand-red: #DC143C;
+    --warm-cream: #FFF8F3;
+    --warm-beige: #F5F1ED;
+    --charcoal: #2D2D2D;
+    --red-tint: #FFF5F7;
   }
 
   /* Slightly smaller base font */
@@ -21,7 +22,7 @@
   }
 
   body {
-    @apply bg-white text-charcoal antialiased;
+    @apply bg-red-tint text-charcoal antialiased;
   }
 
   /* Reduced heading sizes */
@@ -67,51 +68,78 @@
 
   /* Custom scrollbar */
   ::-webkit-scrollbar {
-    @apply w-2 h-2;
+    width: 8px;
+    height: 8px;
   }
 
   ::-webkit-scrollbar-track {
-    @apply bg-gray-100;
+    background-color: #f1f1f1;
   }
 
   ::-webkit-scrollbar-thumb {
-    @apply bg-gray-300 rounded-full hover:bg-gray-400;
+    background-color: rgba(0, 86, 184, 0.3);
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(0, 86, 184, 0.5);
   }
 }
 
 @layer components {
   /* Button Styles */
   .btn {
-    @apply px-5 py-2.5 rounded-lg font-medium inline-flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed focus:outline-none focus:ring-2 focus:ring-offset-2 text-sm;
+    @apply px-5 py-2.5 rounded-full font-semibold inline-flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed focus:outline-none focus:ring-2 focus:ring-offset-2 text-sm shadow-sm hover:shadow-md;
   }
 
   .btn-primary {
-    @apply btn bg-brand-blue text-white hover:bg-brand-blue-600 focus:ring-brand-blue-500;
+    @apply btn bg-brand-blue text-white;
+  }
+  
+  .btn-primary:hover {
+    background-color: #004799;
+  }
+  
+  .btn-primary:focus {
+    --tw-ring-color: #0056B8;
   }
 
   .btn-secondary {
-    @apply btn bg-brand-red text-white hover:bg-brand-red-600 focus:ring-brand-red-500;
+    @apply btn bg-brand-red text-white;
+  }
+  
+  .btn-secondary:hover {
+    background-color: #B01030;
+  }
+  
+  .btn-secondary:focus {
+    --tw-ring-color: #DC143C;
   }
 
   .btn-outline {
-    @apply btn border-2 border-brand-blue text-brand-blue hover:bg-brand-blue hover:text-white focus:ring-brand-blue-500;
+    @apply btn border-2 border-brand-blue text-brand-blue hover:bg-brand-blue hover:text-white;
+  }
+  
+  .btn-outline:focus {
+    --tw-ring-color: #0056B8;
   }
 
   .btn-ghost {
-    @apply btn hover:bg-gray-100 text-charcoal;
+    @apply btn hover:bg-gray-100 text-charcoal rounded-lg;
   }
 
   .btn-sm {
-    @apply px-3 py-1.5 text-xs;
+    @apply px-4 py-2 text-xs;
   }
 
   .btn-lg {
-    @apply px-6 py-3 text-base;
+    @apply px-8 py-3.5 text-base;
   }
 
   /* Input Styles */
   .input {
-    @apply w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-blue-500 focus:border-transparent disabled:bg-gray-100 disabled:cursor-not-allowed text-sm;
+    @apply w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:border-transparent disabled:bg-gray-100 disabled:cursor-not-allowed text-sm bg-white;
+    --tw-ring-color: #0056B8;
   }
 
   .input-error {
@@ -119,7 +147,7 @@
   }
 
   .label {
-    @apply block text-sm font-medium text-gray-700 mb-1.5;
+    @apply block text-sm font-medium text-charcoal mb-1.5;
   }
 
   .error-message {
@@ -128,11 +156,11 @@
 
   /* Card Styles */
   .card {
-    @apply bg-white rounded-xl border border-gray-200 overflow-hidden;
+    @apply bg-white rounded-2xl border border-gray-100 overflow-hidden;
   }
 
   .card-hover {
-    @apply card transition-shadow hover:shadow-lg;
+    @apply card transition-all hover:shadow-xl;
   }
 
   /* Badge Styles */
@@ -168,7 +196,11 @@
 
   /* Link Styles */
   .link {
-    @apply text-brand-blue hover:text-brand-blue-600 underline-offset-4 hover:underline transition-colors;
+    @apply text-brand-blue underline-offset-4 hover:underline transition-colors;
+  }
+  
+  .link:hover {
+    color: #004799;
   }
 }
 
@@ -177,30 +209,45 @@
     text-wrap: balance;
   }
 
-  /* Royal Blue utilities */
-  .bg-royal-blue {
-    background-color: #004fa7;
+  /* Brand Blue utilities */
+  .bg-brand-blue {
+    background-color: #0056B8;
   }
   
-  .text-royal-blue {
-    color: #004fa7;
+  .text-brand-blue {
+    color: #0056B8;
   }
   
-  .border-royal-blue {
-    border-color: #004fa7;
+  .border-brand-blue {
+    border-color: #0056B8;
   }
 
-  /* Cosmic Red utilities */
-  .bg-cosmic-red {
-    background-color: #C10000;
+  /* Brand Red utilities */
+  .bg-brand-red {
+    background-color: #DC143C;
   }
   
-  .text-cosmic-red {
-    color: #C10000;
+  .text-brand-red {
+    color: #DC143C;
   }
   
-  .border-cosmic-red {
-    border-color: #C10000;
+  .border-brand-red {
+    border-color: #DC143C;
+  }
+
+  /* Warm Cream utilities */
+  .bg-warm-cream {
+    background-color: #FFF8F3;
+  }
+
+  /* Warm Beige utilities */
+  .bg-warm-beige {
+    background-color: #F5F1ED;
+  }
+
+  /* Red Tint utilities */
+  .bg-red-tint {
+    background-color: #FFF5F7;
   }
 
   /* Clean, professional micro-animations */
@@ -212,6 +259,4 @@
       opacity: 0.7;
     }
   }
-
-  /* Remove all AI-looking animations */
 }

@@ -55,16 +55,12 @@ export default function Header() {
   
   return (
     <header 
-      className={`fixed top-0 left-0 right-0 z-40 transition-transform duration-300 ${
+      className={`fixed top-0 left-0 right-0 z-40 transition-transform duration-300 pt-4 ${
         isVisible ? 'translate-y-0' : '-translate-y-full'
       }`}
     >
       <div className="container mx-auto px-4 lg:px-6 xl:px-8 max-w-[1400px]">
-        <div className="bg-cosmic-red shadow-sm rounded-b-lg relative">
-          {/* Red to blue gradient borders - left, right, bottom only */}
-          <div className="absolute left-0 top-0 bottom-0 w-[2px] bg-gradient-to-b from-red-600 to-blue-500 rounded-bl-lg"></div>
-          <div className="absolute right-0 top-0 bottom-0 w-[2px] bg-gradient-to-b from-red-600 to-blue-500 rounded-br-lg"></div>
-          <div className="absolute left-0 right-0 bottom-0 h-[2px] bg-gradient-to-r from-red-600 via-blue-500 to-red-600 rounded-b-lg"></div>
+        <div className="bg-brand-blue shadow-lg rounded-2xl relative border-2 border-brand-red overflow-hidden">
           <div className="flex items-center justify-between h-20 px-6">
           {/* Logo */}
           <Link href="/" className="flex items-center flex-shrink-0">
@@ -120,7 +116,7 @@ export default function Header() {
             >
               <ShoppingCart className="w-5 h-5" />
               {cart.total_items > 0 && (
-                <span className="absolute -top-1 -right-1 w-5 h-5 bg-royal-blue text-white text-xs flex items-center justify-center rounded-full font-semibold">
+                <span className="absolute -top-1 -right-1 w-5 h-5 bg-brand-red text-white text-xs flex items-center justify-center rounded-full font-semibold">
                   {cart.total_items}
                 </span>
               )}
@@ -216,11 +212,7 @@ export default function Header() {
         
         {/* Mobile Menu */}
         {isMobileMenuOpen && (
-          <div className="bg-cosmic-red rounded-b-lg relative mt-2">
-            {/* Red to blue gradient borders - left, right, bottom only */}
-            <div className="absolute left-0 top-0 bottom-0 w-[2px] bg-gradient-to-b from-red-600 to-blue-500 rounded-bl-lg"></div>
-            <div className="absolute right-0 top-0 bottom-0 w-[2px] bg-gradient-to-b from-red-600 to-blue-500 rounded-br-lg"></div>
-            <div className="absolute left-0 right-0 bottom-0 h-[2px] bg-gradient-to-r from-red-600 via-blue-500 to-red-600 rounded-b-lg"></div>
+          <div className="bg-brand-blue rounded-2xl shadow-lg relative border-2 border-brand-red overflow-hidden mt-2">
             <div className="lg:hidden border-t border-white/20 py-4 px-6">
             <nav className="flex flex-col gap-4">
               {navigation.map((item) => (
@@ -283,7 +275,7 @@ export default function Header() {
                     </Link>
                     <Link
                       href="/register"
-                      className="block text-center py-2 px-4 bg-royal-blue text-white rounded hover:bg-blue-700 transition-colors"
+                      className="block text-center py-2 px-4 bg-brand-red text-white rounded hover:bg-red-700 transition-colors"
                       onClick={() => setIsMobileMenuOpen(false)}
                     >
                       Sign Up
