@@ -108,51 +108,56 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* TRENDING PRODUCTS - Orange Card + Horizontal Product Cards */}
+      {/* TRENDING PRODUCTS - 2 Cards per Row on Mobile */}
       <section className="py-8 lg:py-12 bg-red-tint">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
-          <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
-            {/* Red Info Card */}
-            <div className="bg-brand-red rounded-3xl p-6 lg:p-8 text-white flex flex-col justify-between min-h-[280px]">
-              <div>
-                <h2 className="text-2xl lg:text-3xl font-bold mb-3">Our Trending Products</h2>
-                <p className="text-orange-50 text-sm mb-6">
-                  Discover our most popular charging solutions loved by customers
-                </p>
-              </div>
-              <Link href="/products">
-                <button className="bg-white hover:bg-orange-50 text-brand-blue font-bold px-6 py-2.5 rounded-lg transition-all w-full sm:w-auto flex items-center justify-center gap-2">
-                  View All
-                  <ArrowRight className="w-4 h-4" />
-                </button>
-              </Link>
+          {/* Info Card - Full width on mobile */}
+          <div className="bg-brand-red rounded-3xl p-6 lg:p-8 text-white flex flex-col justify-between min-h-[180px] lg:min-h-[280px] mb-6">
+            <div>
+              <h2 className="text-xl lg:text-3xl font-bold mb-3">Our Trending Products</h2>
+              <p className="text-orange-50 text-sm mb-4 lg:mb-6">
+                Discover our most popular charging solutions loved by customers
+              </p>
             </div>
+            <Link href="/products">
+              <button className="bg-white hover:bg-orange-50 text-brand-blue font-bold px-6 py-2.5 rounded-lg transition-all w-full sm:w-auto flex items-center justify-center gap-2">
+                View All
+                <ArrowRight className="w-4 h-4" />
+              </button>
+            </Link>
+          </div>
 
-            {/* Product Cards - Horizontal Layout */}
+          {/* Product Cards - 2 per row on mobile, 3 per row on desktop */}
+          <div className="grid grid-cols-2 lg:grid-cols-3 gap-4 lg:gap-6">
             {trendingProducts.map((product) => {
               const primaryImage = getPrimaryImage(product.slug);
               const isAdding = addingToCart === product.id;
               
               return (
-                <div key={product.id} className="bg-white rounded-2xl p-4 shadow-sm hover:shadow-xl transition-all border border-gray-100">
-                  <div className="relative bg-gradient-to-br from-gray-50 to-white rounded-xl p-4 mb-3 h-32">
+                <div key={product.id} className="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all border border-gray-100">
+                  {/* Image Section */}
+                  <div className="relative bg-gradient-to-br from-gray-50 to-white w-full h-32 sm:h-36 lg:h-40">
                     <Image
                       src={primaryImage}
                       alt={product.name}
                       fill
-                      className="object-contain p-2"
+                      className="object-contain p-3 lg:p-4"
                     />
                   </div>
-                  <h3 className="font-bold text-sm text-charcoal mb-2">{product.name}</h3>
-                  <div className="flex items-center justify-between">
-                    <span className="text-lg font-black text-charcoal">₹{product.price}</span>
-                    <button 
-                      onClick={(e) => handleAddToCart(e, product.id)}
-                      disabled={isAdding}
-                      className="bg-brand-blue hover:bg-brand-red text-white text-xs font-bold px-4 py-1.5 rounded-lg transition-all disabled:opacity-50"
-                    >
-                      {isAdding ? 'Adding...' : 'Add to Cart'}
-                    </button>
+                  
+                  {/* Content Section */}
+                  <div className="p-3 lg:p-4">
+                    <h3 className="font-bold text-xs sm:text-sm lg:text-base text-charcoal mb-2 line-clamp-2 min-h-[32px] sm:min-h-[40px]">{product.name}</h3>
+                    <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
+                      <span className="text-base sm:text-lg lg:text-xl font-black text-charcoal">₹{product.price}</span>
+                      <button 
+                        onClick={(e) => handleAddToCart(e, product.id)}
+                        disabled={isAdding}
+                        className="w-full sm:w-auto bg-brand-blue hover:bg-brand-red text-white text-xs font-bold px-3 lg:px-4 py-1.5 rounded-lg transition-all disabled:opacity-50 whitespace-nowrap text-center"
+                      >
+                        {isAdding ? 'Adding...' : 'Add to Cart'}
+                      </button>
+                    </div>
                   </div>
                 </div>
               );
@@ -310,15 +315,27 @@ export default function HomePage() {
 
       {/* CUSTOMER REVIEWS */}
       <section className="py-12 lg:py-16 bg-white relative overflow-hidden">
-        {/* Background Image - Adapter with removed bg */}
-        <div className="absolute inset-0 flex items-center justify-center opacity-50 pointer-events-none">
-          <div className="relative w-full h-full max-w-7xl">
-            <Image
-              src="/assets/Adaptors/65W/2.png"
-              alt="Background"
-              fill
-              className="object-contain"
-            />
+        {/* Background Image - Adapter - Clean positioning for mobile and desktop */}
+        <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+          <div className="relative w-full h-full">
+            {/* Mobile: Smaller, more subtle */}
+            <div className="lg:hidden relative w-full h-full opacity-30">
+              <Image
+                src="/assets/Adaptors/65W/2.png"
+                alt="Background"
+                fill
+                className="object-contain scale-75"
+              />
+            </div>
+            {/* Desktop: Larger, 50% opacity */}
+            <div className="hidden lg:block relative w-full h-full max-w-7xl mx-auto opacity-50">
+              <Image
+                src="/assets/Adaptors/65W/2.png"
+                alt="Background"
+                fill
+                className="object-contain"
+              />
+            </div>
           </div>
         </div>
         
